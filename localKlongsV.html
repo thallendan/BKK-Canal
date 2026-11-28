@@ -139,6 +139,11 @@
 :root[data-theme="dark"] .custom-scrollbar::-webkit-scrollbar-thumb{background:var(--bd)!important}
 :root[data-theme="dark"] .leaflet-popup-content-wrapper,:root[data-theme="dark"] .leaflet-popup-tip{background:var(--card)!important;color:var(--tx)!important}
 </style>
+<style>
+/* Live map tiles follow the page theme in dark mode (the static backup image is left as designed). */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #mapLocal .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9)}}
+:root[data-theme="dark"] #mapLocal .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9)}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans min-h-screen">
 
@@ -606,14 +611,23 @@
         function createCustomMap(containerId, bounds, imageFile) {
             const m = L.map(containerId, {
                 crs: L.CRS.EPSG3857,
-                attributionControl: false,
+                attributionControl: true,
                 zoomControl: true,
                 zoomSnap: 0,
                 maxBounds: bounds,
                 maxBoundsViscosity: 1.0
             });
 
-            L.imageOverlay(imageFile, bounds).addTo(m);
+            // Backup map: the static image sits BELOW the live tiles (pane z-index 150 < tile pane 200).
+            // Where a live tile has not loaded, or fails, the tile stays transparent and the image shows through.
+            m.createPane('staticPane').style.zIndex = 150;
+            L.imageOverlay(imageFile, bounds, { pane: 'staticPane' }).addTo(m);
+            const BLANK_TILE = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+            const liveTiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 18, bounds: bounds, errorTileUrl: BLANK_TILE,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(m);
+            L.control.layers(null, { 'Live map': liveTiles }, { collapsed: true, position: 'topright' }).addTo(m);   // untick = static image only
             m.fitBounds(bounds, { padding: [0, 0] });
 
             const group = L.layerGroup().addTo(m);
