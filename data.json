@@ -1,6 +1,6 @@
 {
-  "timestamp_utc": "2026-11-28T21:11:27.739033+00:00",
-  "updated_at_utc": "2026-11-28T21:11:27.739033+00:00",
+  "timestamp_utc": "2026-11-29T02:25:04.452874+00:00",
+  "updated_at_utc": "2026-11-29T02:25:04.452874+00:00",
   "is_live": true,
   "status": "SUCCESS",
   "total_endpoints": 10,
@@ -9,42 +9,69 @@
   "summary": {
     "paknam_tide_msl": null,
     "gravity_drainage_window": "Data Unavailable",
-    "critical_alert_sectors": "0 Overtopping / 7 Warning",
-    "critical_overflow_count": 0,
-    "high_risk_count": 7,
+    "critical_alert_sectors": "1 Overtopping / 9 Warning",
+    "critical_overflow_count": 1,
+    "high_risk_count": 9,
     "total_monitored_stations": 13,
-    "avg_canal_capacity_pct": 56.4
+    "avg_canal_capacity_pct": 79.4
   },
   "canals": [
     {
-      "id": 1347830068,
-      "name": "แม่น้ำเจ้าพระยา",
-      "district": "Dusit District, Bangkok",
-      "province": "Bangkok",
-      "pump_station": "กรมชลประทานสามเสน",
-      "matched_station_name": "กรมชลประทานสามเสน",
-      "station_lat": 13.78815,
-      "station_lon": 100.509148,
+      "id": 1348113359,
+      "name": "คลองบางกะเจ้า",
+      "district": "Phra Pradaeng District, Samut Prakan",
+      "province": "Samut Prakan",
+      "pump_station": "Wat Bangkachao Nok Gate",
+      "matched_station_name": "Wat Bangkachao Nok Gate",
+      "station_lat": 13.689612,
+      "station_lon": 100.554886,
       "path": [
         [
-          13.78815,
-          100.509148
+          13.689612,
+          100.554886
         ],
         [
-          13.79115,
-          100.512148
+          13.692612,
+          100.557886
         ]
       ],
-      "water_level_msl": 1.3,
-      "capacity_pct": 94.28,
-      "buffer_remaining_m": 0.96,
+      "water_level_msl": 1.56,
+      "capacity_pct": 111.24,
+      "buffer_remaining_m": -0.3,
+      "situation_level": 5,
+      "drainage_mode": "OVERFLOW / OVERTOPPING",
+      "risk_level": "HIGH",
+      "live_data_found": true
+    },
+    {
+      "id": 1348113360,
+      "name": "แม่น้ำเจ้าพระยา",
+      "district": "Phra Pradaeng District, Samut Prakan",
+      "province": "Samut Prakan",
+      "pump_station": "Khlong Lat Bang Yo 1 Gate",
+      "matched_station_name": "Khlong Lat Bang Yo 1 Gate",
+      "station_lat": 13.676188,
+      "station_lon": 100.553116,
+      "path": [
+        [
+          13.676188,
+          100.553116
+        ],
+        [
+          13.679188,
+          100.556116
+        ]
+      ],
+      "water_level_msl": 1.48,
+      "capacity_pct": 98.64,
+      "buffer_remaining_m": 0.03,
       "situation_level": 4,
       "drainage_mode": "HIGH RISK (MONITORING)",
       "risk_level": "ELEVATED",
       "live_data_found": true
     },
     {
-      "id": 1348018143,
+      "id": 1348113419,
       "name": "แม่น้ำเจ้าพระยา",
       "district": "Thon Buri District, Bangkok",
       "province": "Bangkok",
@@ -62,36 +89,63 @@
           100.49577
         ]
       ],
-      "water_level_msl": -0.95,
-      "capacity_pct": 82.58,
-      "buffer_remaining_m": 3.11,
+      "water_level_msl": 1.04,
+      "capacity_pct": 93.72,
+      "buffer_remaining_m": 1.12,
       "situation_level": 4,
       "drainage_mode": "HIGH RISK (MONITORING)",
       "risk_level": "ELEVATED",
       "live_data_found": true
     },
     {
-      "id": 1348018230,
-      "name": "Majesty King Bhumibol Adulyadej Park",
-      "district": "Dusit District, Bangkok",
-      "province": "Bangkok",
-      "pump_station": "Majesty King Bhumibol Adulyadej Park",
-      "matched_station_name": "Majesty King Bhumibol Adulyadej Park",
-      "station_lat": 13.76138,
-      "station_lon": 100.52066,
+      "id": 1348113462,
+      "name": "คลองสรรพสามิต",
+      "district": "Phra Samut Chedi District, Samut Prakan",
+      "province": "Samut Prakan",
+      "pump_station": "Chulachomklao Fortress",
+      "matched_station_name": "Chulachomklao Fortress",
+      "station_lat": 13.57378,
+      "station_lon": 100.57396,
       "path": [
         [
-          13.76138,
-          100.52066
+          13.57378,
+          100.57396
         ],
         [
-          13.764380000000001,
-          100.52366
+          13.57678,
+          100.57696
         ]
       ],
-      "water_level_msl": 29.35,
-      "capacity_pct": 78.47,
-      "buffer_remaining_m": 0.65,
+      "water_level_msl": 1.47,
+      "capacity_pct": 88.68,
+      "buffer_remaining_m": 0.39,
+      "situation_level": 4,
+      "drainage_mode": "HIGH RISK (MONITORING)",
+      "risk_level": "ELEVATED",
+      "live_data_found": true
+    },
+    {
+      "id": 1348057815,
+      "name": "แม่น้ำเจ้าพระยา",
+      "district": "Dusit District, Bangkok",
+      "province": "Bangkok",
+      "pump_station": "กรมชลประทานสามเสน",
+      "matched_station_name": "กรมชลประทานสามเสน",
+      "station_lat": 13.78815,
+      "station_lon": 100.509148,
+      "path": [
+        [
+          13.78815,
+          100.509148
+        ],
+        [
+          13.79115,
+          100.512148
+        ]
+      ],
+      "water_level_msl": -0.39,
+      "capacity_pct": 84.21,
+      "buffer_remaining_m": 2.65,
       "situation_level": 4,
       "drainage_mode": "HIGH RISK (MONITORING)",
       "risk_level": "ELEVATED",
@@ -125,7 +179,34 @@
       "live_data_found": true
     },
     {
-      "id": 1348018096,
+      "id": 1348113506,
+      "name": "Majesty King Bhumibol Adulyadej Park",
+      "district": "Dusit District, Bangkok",
+      "province": "Bangkok",
+      "pump_station": "Majesty King Bhumibol Adulyadej Park",
+      "matched_station_name": "Majesty King Bhumibol Adulyadej Park",
+      "station_lat": 13.76138,
+      "station_lon": 100.52066,
+      "path": [
+        [
+          13.76138,
+          100.52066
+        ],
+        [
+          13.764380000000001,
+          100.52366
+        ]
+      ],
+      "water_level_msl": 29.35,
+      "capacity_pct": 78.27,
+      "buffer_remaining_m": 0.65,
+      "situation_level": 4,
+      "drainage_mode": "HIGH RISK (MONITORING)",
+      "risk_level": "ELEVATED",
+      "live_data_found": true
+    },
+    {
+      "id": 1348113372,
       "name": "คลองหัวตะเข้",
       "district": "Bang Sao Thong District, Samut Prakan",
       "province": "Samut Prakan",
@@ -143,16 +224,16 @@
           100.80358
         ]
       ],
-      "water_level_msl": -0.16,
-      "capacity_pct": 77.31,
-      "buffer_remaining_m": 0.59,
+      "water_level_msl": -0.17,
+      "capacity_pct": 77.15,
+      "buffer_remaining_m": 0.6,
       "situation_level": 4,
       "drainage_mode": "HIGH RISK (MONITORING)",
       "risk_level": "ELEVATED",
       "live_data_found": true
     },
     {
-      "id": 1348018092,
+      "id": 1348113368,
       "name": "คลองลำปลาทิว",
       "district": "Lat Krabang District, Bangkok",
       "province": "Bangkok",
@@ -171,7 +252,7 @@
         ]
       ],
       "water_level_msl": -0.28,
-      "capacity_pct": 76.12,
+      "capacity_pct": 76.07,
       "buffer_remaining_m": 0.9,
       "situation_level": 4,
       "drainage_mode": "HIGH RISK (MONITORING)",
@@ -179,7 +260,7 @@
       "live_data_found": true
     },
     {
-      "id": 1348012945,
+      "id": 1348083992,
       "name": "คลองมหาสวัสดิ์",
       "district": "Taling Chan District, Bangkok",
       "province": "Bangkok",
@@ -197,16 +278,16 @@
           100.44163
         ]
       ],
-      "water_level_msl": 0.63,
-      "capacity_pct": 72.22,
-      "buffer_remaining_m": 1.44,
+      "water_level_msl": 0.72,
+      "capacity_pct": 73.93,
+      "buffer_remaining_m": 1.35,
       "situation_level": 4,
       "drainage_mode": "HIGH RISK (MONITORING)",
       "risk_level": "ELEVATED",
       "live_data_found": true
     },
     {
-      "id": 1348018099,
+      "id": 1348113375,
       "name": "คลองหกวา",
       "district": "Lat Phrao District, Bangkok",
       "province": "Bangkok",
@@ -224,16 +305,16 @@
           100.64252
         ]
       ],
-      "water_level_msl": 0.97,
-      "capacity_pct": 66.38,
-      "buffer_remaining_m": 1.0,
+      "water_level_msl": 0.95,
+      "capacity_pct": 65.7,
+      "buffer_remaining_m": 1.02,
       "situation_level": 3,
       "drainage_mode": "NORMAL DISCHARGE",
       "risk_level": "NORMAL",
       "live_data_found": true
     },
     {
-      "id": 1348018100,
+      "id": 1348113376,
       "name": "คลองบางบัว",
       "district": "Bang Khen District, Bangkok",
       "province": "Bangkok",
@@ -251,70 +332,16 @@
           100.59046
         ]
       ],
-      "water_level_msl": 1.24,
-      "capacity_pct": 61.94,
-      "buffer_remaining_m": 0.96,
+      "water_level_msl": 1.21,
+      "capacity_pct": 60.87,
+      "buffer_remaining_m": 0.99,
       "situation_level": 3,
       "drainage_mode": "NORMAL DISCHARGE",
       "risk_level": "NORMAL",
       "live_data_found": true
     },
     {
-      "id": 1348018083,
-      "name": "คลองบางกะเจ้า",
-      "district": "Phra Pradaeng District, Samut Prakan",
-      "province": "Samut Prakan",
-      "pump_station": "Wat Bangkachao Nok Gate",
-      "matched_station_name": "Wat Bangkachao Nok Gate",
-      "station_lat": 13.689612,
-      "station_lon": 100.554886,
-      "path": [
-        [
-          13.689612,
-          100.554886
-        ],
-        [
-          13.692612,
-          100.557886
-        ]
-      ],
-      "water_level_msl": -0.84,
-      "capacity_pct": 21.35,
-      "buffer_remaining_m": 2.1,
-      "situation_level": 2,
-      "drainage_mode": "NORMAL DISCHARGE",
-      "risk_level": "NORMAL",
-      "live_data_found": true
-    },
-    {
-      "id": 1348018084,
-      "name": "แม่น้ำเจ้าพระยา",
-      "district": "Phra Pradaeng District, Samut Prakan",
-      "province": "Samut Prakan",
-      "pump_station": "Khlong Lat Bang Yo 1 Gate",
-      "matched_station_name": "Khlong Lat Bang Yo 1 Gate",
-      "station_lat": 13.676188,
-      "station_lon": 100.553116,
-      "path": [
-        [
-          13.676188,
-          100.553116
-        ],
-        [
-          13.679188,
-          100.556116
-        ]
-      ],
-      "water_level_msl": -0.59,
-      "capacity_pct": 13.1,
-      "buffer_remaining_m": 2.1,
-      "situation_level": 2,
-      "drainage_mode": "NORMAL DISCHARGE",
-      "risk_level": "NORMAL",
-      "live_data_found": true
-    },
-    {
-      "id": 1348018088,
+      "id": 1348113364,
       "name": "คลองภาษีเจริญ",
       "district": "Bang Khae District, Bangkok",
       "province": "Bangkok",
@@ -332,37 +359,10 @@
           100.38427
         ]
       ],
-      "water_level_msl": -5.97,
-      "capacity_pct": 7.93,
-      "buffer_remaining_m": 7.39,
-      "situation_level": 1,
-      "drainage_mode": "NORMAL DISCHARGE",
-      "risk_level": "NORMAL",
-      "live_data_found": true
-    },
-    {
-      "id": 1348018188,
-      "name": "คลองสรรพสามิต",
-      "district": "Phra Samut Chedi District, Samut Prakan",
-      "province": "Samut Prakan",
-      "pump_station": "Chulachomklao Fortress",
-      "matched_station_name": "Chulachomklao Fortress",
-      "station_lat": 13.57378,
-      "station_lon": 100.57396,
-      "path": [
-        [
-          13.57378,
-          100.57396
-        ],
-        [
-          13.57678,
-          100.57696
-        ]
-      ],
-      "water_level_msl": -1.45,
-      "capacity_pct": 3.7,
-      "buffer_remaining_m": 3.31,
-      "situation_level": 1,
+      "water_level_msl": -2.91,
+      "capacity_pct": 46.03,
+      "buffer_remaining_m": 4.33,
+      "situation_level": 3,
       "drainage_mode": "NORMAL DISCHARGE",
       "risk_level": "NORMAL",
       "live_data_found": true
@@ -378,9 +378,9 @@
     },
     "mjo_phase_amp": {
       "label": "MJO (Phase & Amplitude)",
-      "value": "Phase 3 (Amp 1.22)",
+      "value": "Phase 3 (Amp 1.27)",
       "unit": "index",
-      "period": "2026-11-26",
+      "period": "2026-11-27",
       "description": "Madden-Julian Oscillation Index"
     },
     "iod_dmi_index": {
@@ -476,7 +476,7 @@
       "success": true,
       "status_code": 200,
       "content_type": "Unknown",
-      "response_time_sec": 0.291,
+      "response_time_sec": 0.296,
       "error": null
     },
     {
@@ -486,7 +486,7 @@
       "success": true,
       "status_code": 200,
       "content_type": "text/plain; charset=UTF-8",
-      "response_time_sec": 0.361,
+      "response_time_sec": 0.601,
       "error": null
     },
     {
@@ -496,7 +496,7 @@
       "success": true,
       "status_code": 200,
       "content_type": "Unknown",
-      "response_time_sec": 0.186,
+      "response_time_sec": 0.175,
       "error": null
     },
     {
@@ -506,7 +506,7 @@
       "success": true,
       "status_code": 200,
       "content_type": "Unknown",
-      "response_time_sec": 0.271,
+      "response_time_sec": 0.205,
       "error": null
     },
     {
@@ -516,7 +516,7 @@
       "success": true,
       "status_code": 200,
       "content_type": "Unknown",
-      "response_time_sec": 0.268,
+      "response_time_sec": 0.166,
       "error": null
     },
     {
@@ -526,7 +526,7 @@
       "success": true,
       "status_code": 200,
       "content_type": "Unknown",
-      "response_time_sec": 0.172,
+      "response_time_sec": 0.238,
       "error": null
     },
     {
@@ -536,7 +536,7 @@
       "success": true,
       "status_code": 200,
       "content_type": "text/plain; charset=utf-8",
-      "response_time_sec": 0.357,
+      "response_time_sec": 0.2,
       "error": null
     },
     {
@@ -546,7 +546,7 @@
       "success": true,
       "status_code": 200,
       "content_type": "text/html; charset=UTF-8",
-      "response_time_sec": 1.969,
+      "response_time_sec": 2.44,
       "error": null
     },
     {
@@ -556,7 +556,7 @@
       "success": true,
       "status_code": 200,
       "content_type": "text/html; charset=utf-8",
-      "response_time_sec": 8.219,
+      "response_time_sec": 11.924,
       "error": null
     },
     {
@@ -565,7 +565,7 @@
       "url": "https://api-v3.thaiwater.net/api/v1/thaiwater30/public/waterlevel_load",
       "success": true,
       "status_code": 200,
-      "response_time_sec": 1.811,
+      "response_time_sec": 1.712,
       "error": null
     }
   ]
