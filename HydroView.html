@@ -730,6 +730,8 @@
                 n.operation = hasFlow
                     ? `${d.current_storage_pct}% filled (${n.storageMcm ? n.storageMcm.toLocaleString() : '?'} MCM) · daily in ${fl.inflow} / out ${fl.released} million m³ (net ${(fl.inflow - fl.released) > 0 ? '+' : ''}${(fl.inflow - fl.released).toFixed(1)})`
                     : `${d.current_storage_pct}% filled (est. ${n.storageMcm ? n.storageMcm.toLocaleString() : '?'} MCM)`;
+                n.flowIn = hasFlow ? fl.inflow : null; n.flowOut = hasFlow ? fl.released : null;
+                n.damLevel = (fl && typeof fl.level_m === 'number' && fl.level_m > 0) ? fl.level_m : null;
             }
             const p = dj.paknam_gauge, f = waterNodes.fort_chula;
             const pIso = p ? periodToIso(p.period, dj.timestamp_utc) : null;
@@ -812,6 +814,7 @@
 
         function onMouseDown(e) {
             if (e.target !== mapCv) return;
+            if (Date.now() - lastTouchAt < 700) return;
             
             const worldPos = screenToWorld(e.clientX, e.clientY);
             const clickedNode = findNodeAt(worldPos.x, worldPos.y);
@@ -887,7 +890,7 @@
             if (e.touches.length === 1) {
                 const t = e.touches[0];
                 const worldPos = screenToWorld(t.clientX, t.clientY);
-                touchStartState.tapTarget = findNodeAt(worldPos.x, worldPos.y);
+                touchStartState.tapTarget = findNodeAt(worldPos.x, worldPos.y, 52);
                 
                 simState.isDragging = true;
                 simState.dragStartX = t.clientX - simState.offsetX;
@@ -914,7 +917,7 @@
                 const t = e.touches[0];
                 const dx = t.clientX - touchStartState.startX;
                 const dy = t.clientY - touchStartState.startY;
-                if (Math.hypot(dx, dy) > 8) {
+                if (Math.hypot(dx, dy) > 12) {
                     touchStartState.hasMoved = true;
                 }
                 simState.offsetX = t.clientX - simState.dragStartX;
@@ -936,7 +939,9 @@
             }
         }
 
+        let lastTouchAt = 0;   // phones fire a fake mouse click after a tap; ignore it so the window does not open twice
         function onTouchEnd(e) {
+            lastTouchAt = Date.now();
             if (e.touches.length === 0) {
                 if (!touchStartState.hasMoved && touchStartState.tapTarget) {
                     openInspectorModal(touchStartState.tapTarget);
@@ -978,17 +983,16 @@
             };
         }
 
-        function findNodeAt(wx, wy) {
-            const threshold = 35 / simState.scale;
+        // px = hit radius in screen pixels (mouse 35, finger 52). Returns the NEAREST node inside it.
+        function findNodeAt(wx, wy, px = 35) {
+            const threshold = px / simState.scale;
+            let best = null, bestD = Infinity;
             for (let k in waterNodes) {
                 const node = waterNodes[k];
-                const dx = node.worldX - wx;
-                const dy = node.worldY - wy;
-                if (Math.sqrt(dx*dx + dy*dy) < threshold) {
-                    return node;
-                }
+                const d = Math.hypot(node.worldX - wx, node.worldY - wy);
+                if (d < threshold && d < bestD) { best = node; bestD = d; }
             }
-            return null;
+            return best;
         }
 
         function initRiverParticles() {
@@ -1202,6 +1206,8 @@
                 ctx.translate(node.worldX, node.worldY);
 
                 if (node.type === 'dam') {
+                    const boost = Math.min(2.6, Math.max(1, 30 / (42 * simState.scale)));   // keep dam icons tappable when zoomed out
+                    if (boost > 1) ctx.scale(boost, boost);
                     drawDamNode(ctx, node, isHovered, t);
                 } else if (node.type === 'gate') {
                     drawGateNode(ctx, node, isHovered, t);
@@ -1428,6 +1434,35 @@
             ctx.fillText(`TIDE: ${tLvl !== null ? (tLvl >= 0 ? '+' : '') + tLvl.toFixed(2) + 'm' : 'Data Not Available'}`, 28, 16);
         }
 
+        // Reservoir gauge for dams: a tank filled to the % full, with the numbers we really have.
+        function drawDamGauge(ctx, w, h, node, status) {
+            const pct = (node.pctFull !== undefined && node.pctFull !== null) ? Math.max(0, node.pctFull) : null;
+            const tx = Math.max(22, w * 0.07), tw = Math.min(120, w * 0.28), ty = 30, th = Math.max(80, h - 70);
+            ctx.save();
+            ctx.lineWidth = 2; ctx.strokeStyle = '#475569'; ctx.strokeRect(tx, ty, tw, th);
+            if (pct !== null) {
+                const fh = th * Math.min(100, pct) / 100;
+                ctx.globalAlpha = 0.55; ctx.fillStyle = status.color; ctx.fillRect(tx + 1, ty + th - fh, tw - 2, fh); ctx.globalAlpha = 1;
+                ctx.strokeStyle = status.color; ctx.beginPath(); ctx.moveTo(tx - 6, ty + th - fh); ctx.lineTo(tx + tw + 6, ty + th - fh); ctx.stroke();
+            }
+            ctx.font = '11px monospace'; ctx.textAlign = 'left'; ctx.fillStyle = '#94a3b8';
+            ctx.fillText('FULL', tx, ty - 8); ctx.fillText('EMPTY', tx, ty + th + 16);
+            const rx = tx + tw + 26, line = 20; let y = ty + 16;
+            const put = (txt, color, font) => { ctx.fillStyle = color || '#cbd5e1'; ctx.font = font || '13px monospace'; ctx.fillText(txt, rx, y); y += line; };
+            put(pct !== null ? pct + '% full' : 'No live data', status.color, 'bold 22px monospace'); y += 6;
+            if (node.storageMcm) put(node.storageMcm.toLocaleString() + ' MCM stored');
+            if (node.capMcm) put('of ' + node.capMcm.toLocaleString() + ' MCM', '#94a3b8');
+            if (typeof node.damLevel === 'number') put('Level ' + node.damLevel.toFixed(2) + ' m MSL');
+            if (typeof node.flowIn === 'number' && typeof node.flowOut === 'number') {
+                const net = node.flowIn - node.flowOut;
+                put('In ' + node.flowIn + ' / Out ' + node.flowOut);
+                put('million m\u00b3 per day', '#94a3b8', '11px monospace');
+                put('Net ' + (net > 0 ? '+' : '') + net.toFixed(1) + (net < 0 ? '  falling' : net > 0 ? '  rising' : '  steady'), net < 0 ? '#fbbf24' : '#34d399');
+            }
+            ctx.fillStyle = '#64748b'; ctx.font = '10px monospace'; ctx.fillText('Reservoir gauge: dams have no published bed/bank levels', Math.max(8, tx - 8), h - 6);
+            ctx.restore();
+        }
+
         function openInspectorModal(node) {
             simState.selectedNode = node;
             
@@ -1460,7 +1495,7 @@
             let card2Html = '';
             let card3Html = '';
 
-            const stageStr = (node.stage !== undefined && node.stage !== null && node.stage !== -99) ? `${node.stage >= 0 ? '+' : ''}${node.stage.toFixed(2)}m MSL` : (node.isOffline ? 'OFFLINE (-99m MSL)' : 'Data Not Available');
+            const stageStr = (node.type === 'dam' && typeof node.damLevel === 'number') ? `${node.damLevel.toFixed(2)}m MSL` : (node.stage !== undefined && node.stage !== null && node.stage !== -99) ? `${node.stage >= 0 ? '+' : ''}${node.stage.toFixed(2)}m MSL` : (node.isOffline ? 'OFFLINE (-99m MSL)' : 'Data Not Available');
             const qStr = (node.discharge !== undefined && node.discharge !== null) ? `${node.discharge.toLocaleString()} m³/s` : 'Data Not Available';
             const wlInStr = (node.wlIn !== undefined && node.wlIn !== null && node.wlIn !== -99) ? `${node.wlIn >= 0 ? '+' : ''}${node.wlIn.toFixed(2)}m MSL` : 'Data Not Available';
             const wlOutStr = (node.wlOut !== undefined && node.wlOut !== null && node.wlOut !== -99) ? `${node.wlOut >= 0 ? '+' : ''}${node.wlOut.toFixed(2)}m MSL` : 'Data Not Available';
@@ -1566,6 +1601,7 @@
             crossCtx.clearRect(0, 0, w, h);
 
             const status = getNodeWaterStatus(node);
+            if (node.type === 'dam') { drawDamGauge(crossCtx, w, h, node, status); return; }
 
             // Channel Hydraulic Profile & Reference Planes
             const bed = (node.bedBank !== undefined && node.bedBank !== null) ? node.bedBank : null;
