@@ -610,10 +610,16 @@
 
         // Zoom so the image COVERS the map box (no empty bands), then let the user pan within the image's edges.
         function fillMapBox(m, bounds) {
-            m.invalidateSize();
-            const z = m.getBoundsZoom(bounds, true);
-            m.setMinZoom(z);
-            m.setView(bounds.getCenter(), z, { animate: false });
+            try {
+                const lb = L.latLngBounds(bounds);          // bounds arrive as a plain [[lat,lng],[lat,lng]] list
+                m.invalidateSize();
+                const z = m.getBoundsZoom(lb, true);
+                m.setMinZoom(z);
+                m.setView(lb.getCenter(), z, { animate: false });
+            } catch (e) {                                    // never leave the map blank: fall back to fitting the whole image
+                console.warn('fillMapBox failed, using fitBounds', e);
+                m.fitBounds(bounds, { padding: [0, 0] });
+            }
         }
 
         function createCustomMap(containerId, bounds, imageFile) {
