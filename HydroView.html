@@ -858,6 +858,7 @@
             const pIso = p ? periodToIso(p.period, dj.timestamp_utc) : null;
             if (p && f && typeof p.water_level_msl === 'number' && !(f.liveAsOf && f.liveAsOf >= pIso)) {
                 f.tideLevel = p.water_level_msl; f.stage = p.water_level_msl;
+            f.tideTrend = (typeof p.previous_msl === 'number') ? p.water_level_msl - p.previous_msl : null;   // + rising, - falling
                 if (typeof p.flood_wall_threshold_msl === 'number') f.warningLevel = p.flood_wall_threshold_msl;
                 f.liveAsOf = pIso;
                 f.operation = p.tide_state || 'Tide gauge';
@@ -1222,24 +1223,30 @@
             ctx.fillText('GULF OF THAILAND ESTUARY & TIDAL OUTFALL', 50, 1880);
         }
 
+        // The water surface follows the live Pak Nam tide: it starts at mean sea level and glides to the real level.
+        let tideShown = 0;
+        function tideArrow(tr) { return (typeof tr !== 'number' || Math.abs(tr) < 0.005) ? '' : (tr > 0 ? ' \u25B2 rising' : ' \u25BC falling'); }
         function drawGulfOfThailand(ctx, t) {
             const gulfY = 1900;
             const width = 1700;
             const height = 300;
+            const fc = waterNodes.fort_chula;
+            const live = fc && typeof fc.tideLevel === 'number';
+            if (live) tideShown += (Math.max(-1.6, Math.min(1.6, fc.tideLevel)) - tideShown) * 0.03;
+            const TIDE_PX = 40;                                   // screen px per metre of tide
+            const surfY = gulfY - (live ? tideShown : 0) * TIDE_PX;
 
-            const grad = ctx.createLinearGradient(0, gulfY, 0, gulfY + height);
+            const grad = ctx.createLinearGradient(0, surfY, 0, gulfY + height);
             grad.addColorStop(0, 'rgba(15, 23, 42, 0.95)');
             grad.addColorStop(0.3, 'rgba(30, 58, 138, 0.85)');
             grad.addColorStop(1, 'rgba(15, 23, 42, 1.0)');
-
             ctx.fillStyle = grad;
-            ctx.fillRect(0, gulfY, width, height);
+            ctx.fillRect(0, surfY, width, gulfY + height - surfY);
 
             ctx.beginPath();
-            ctx.moveTo(0, gulfY);
+            ctx.moveTo(0, surfY);
             for (let x = 0; x <= width; x += 20) {
-                const waveY = gulfY + Math.sin(x * 0.02 + t * 0.003) * 4;
-                ctx.lineTo(x, waveY);
+                ctx.lineTo(x, surfY + Math.sin(x * 0.02 + t * 0.003) * 4);
             }
             ctx.lineTo(width, gulfY + height);
             ctx.lineTo(0, gulfY + height);
@@ -1247,22 +1254,18 @@
             ctx.fillStyle = 'rgba(0, 180, 216, 0.3)';
             ctx.fill();
 
-            const tideVal = waterNodes.fort_chula ? waterNodes.fort_chula.tideLevel : 1.20;
-            const tideScale = 25;
-            const actTideY = gulfY - (tideVal * tideScale);
+            // Mean sea level reference (0.00 m)
+            ctx.beginPath(); ctx.moveTo(0, gulfY); ctx.lineTo(width, gulfY);
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)'; ctx.lineWidth = 1; ctx.setLineDash([3, 6]); ctx.stroke(); ctx.setLineDash([]);
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.8)'; ctx.font = '12px monospace';
+            ctx.fillText('MSL 0.00 m', width - 110, gulfY - 6);
 
-            ctx.beginPath();
-            ctx.moveTo(0, actTideY);
-            ctx.lineTo(width, actTideY);
-            ctx.strokeStyle = '#00b4d8';
-            ctx.lineWidth = 2;
-            ctx.setLineDash([8, 4]);
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            ctx.fillStyle = '#00b4d8';
-            ctx.font = 'bold 16px monospace';
-            ctx.fillText(`ESTUARY SEA LEVEL (+MSL): ${tideVal >= 0 ? '+' : ''}${tideVal.toFixed(2)}m`, 60, actTideY - 10);
+            // Live tide level, drawn at the water surface
+            ctx.beginPath(); ctx.moveTo(0, surfY); ctx.lineTo(width, surfY);
+            ctx.strokeStyle = '#00b4d8'; ctx.lineWidth = 2; ctx.setLineDash([8, 4]); ctx.stroke(); ctx.setLineDash([]);
+            ctx.fillStyle = '#00b4d8'; ctx.font = 'bold 16px monospace';
+            ctx.fillText(live ? `ESTUARY SEA LEVEL (+MSL): ${fc.tideLevel >= 0 ? '+' : ''}${fc.tideLevel.toFixed(2)}m${tideArrow(fc.tideTrend)}`
+                              : 'ESTUARY SEA LEVEL: no live data', 60, surfY - 10);
         }
 
         function drawBangkokCanalBox(ctx) {
@@ -1561,7 +1564,7 @@
             ctx.fillText(node.name, 28, -2);
             ctx.fillStyle = status.color;
             ctx.font = 'bold 13px JetBrains Mono, monospace';
-            ctx.fillText(`TIDE: ${tLvl !== null ? (tLvl >= 0 ? '+' : '') + tLvl.toFixed(2) + 'm' : 'Data Not Available'}`, 28, 16);
+            ctx.fillText(`TIDE: ${typeof tLvl === 'number' ? (tLvl >= 0 ? '+' : '') + tLvl.toFixed(2) + 'm' + tideArrow(node.tideTrend) : 'Data Not Available'}`, 28, 16);
         }
 
         // Reservoir gauge for dams: a tank filled to the % full, with the numbers we really have.
