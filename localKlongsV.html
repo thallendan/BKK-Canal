@@ -19,10 +19,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
     <style>
-        /* Aspect Ratio Matching Map Bounds (1.5006:1) */
+        /* Tall map box like the rain gauges page: fills most of the screen; the image is panned inside it */
         .map-container { 
             width: 100%; 
-            aspect-ratio: 1.5006 / 1; 
+            height: clamp(460px, 78vh, 900px); 
             border-radius: 0.75rem; 
             z-index: 1; 
             background-color: #f8fafc; 
@@ -225,7 +225,7 @@
     <div id="roadsBody" class="text-sm text-slate-600">Loading…</div>
   </section>
 
-  <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+  <section class="bg-white rounded-2xl p-3 sm:p-6 border border-slate-200 shadow-sm space-y-4">
             <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3 border-b border-slate-100 pb-3">
                 <div>
                     <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
@@ -608,6 +608,14 @@
             return dateStr;
         }
 
+        // Zoom so the image COVERS the map box (no empty bands), then let the user pan within the image's edges.
+        function fillMapBox(m, bounds) {
+            m.invalidateSize();
+            const z = m.getBoundsZoom(bounds, true);
+            m.setMinZoom(z);
+            m.setView(bounds.getCenter(), z, { animate: false });
+        }
+
         function createCustomMap(containerId, bounds, imageFile) {
             const m = L.map(containerId, {
                 crs: L.CRS.EPSG3857,
@@ -628,7 +636,7 @@
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             }).addTo(m);
             L.control.layers(null, { 'Live map': liveTiles }, { collapsed: true, position: 'topright' }).addTo(m);   // untick = static image only
-            m.fitBounds(bounds, { padding: [0, 0] });
+            fillMapBox(m, bounds);
 
             const group = L.layerGroup().addTo(m);
             return { map: m, group };
@@ -640,8 +648,7 @@
             groupLocal = objLocal.group;
 
             const resizeMap = () => {
-                mapLocal.invalidateSize();
-                mapLocal.fitBounds(MAP_BOUNDS.local, { padding: [0, 0] });
+                fillMapBox(mapLocal, MAP_BOUNDS.local);
             };
 
             requestAnimationFrame(resizeMap);
