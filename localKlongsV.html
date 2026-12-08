@@ -1496,7 +1496,7 @@
     fetch(URL + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
       var s = (j.sensors || []).filter(function (x) { return x.lat && x.lng && x.lat >= B[0][0] && x.lat <= B[1][0] && x.lng >= B[0][1] && x.lng <= B[1][1]; });
       var act = s.filter(function (x) { return x.status === 1; }).length, wet = s.filter(function (x) { return x.depth > 0; }).sort(function (a, b) { return b.depth - a.depth; });
-      var age = (Date.now() - Date.parse(j.newest_obs || j.generated_utc)) / 60000, old = isNaN(age) || age > 45;
+      var age = (Date.now() - Date.parse(j.newest_obs || j.generated_utc)) / 60000, old = isNaN(age) || age > 100;   // BMA road sensors report hourly
       var head = '<div class="flex items-baseline gap-3 flex-wrap"><span class="text-3xl font-bold ' + (wet.length ? 'text-red-600' : 'text-slate-800') + '">' + wet.length + '</span>' +
         '<span>' + (wet.length ? 'sensors report water' : 'no flooding reported') + ' · ' + act + ' of ' + s.length + ' road sensors active in this area</span></div>';
       var list = wet.slice(0, 6).map(function (x) { return '<li>' + esc(x.name_en || x.code) + ' (' + esc(x.district_en) + '): <b>' + x.depth + '</b>, ' + when(x.obs) + '</li>'; }).join('');
